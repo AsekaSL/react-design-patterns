@@ -3,7 +3,7 @@ export interface User {
   name: string;
   email: string;
   bio: string;
-  avatar?: string;
+  avatar: string;
 }
 
 export interface FormData {

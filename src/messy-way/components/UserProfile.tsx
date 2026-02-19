@@ -6,7 +6,7 @@ const UserProfile = ({ userId } : { userId: string }) => {
   const [user, setUser] = useState<User | null>(null);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState<FormData>({ name: '', email: '', bio: '' });
 
@@ -28,7 +28,7 @@ const UserProfile = ({ userId } : { userId: string }) => {
         bio: response.data.bio,
       });
     } catch (err) {
-      //setError("Failed to fetch user data");
+      setError("Failed to fetch user data");
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ const UserProfile = ({ userId } : { userId: string }) => {
       setUser(response.data);
       setIsEditing(false);
     } catch (err) {
-      //setError("Failed to update profile");
+      setError("Failed to update profile");
     }
   };
 
